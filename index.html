@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bench — free file &amp; data tools, in your browser</title>
+<meta name="description" content="21 free browser-based tools: convert, merge and split PDFs, resize and compress images, format JSON/YAML/XML/CSV, generate QR codes and more. Nothing uploaded, everything runs locally.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- ====== AdSense: replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID ======
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" id="logoBtn">
+    <span class="peg"></span> THE BENCH <small>&nbsp;/ file &amp; data tools</small>
+  </button>
+  <nav>
+    <button id="navHome">All tools</button>
+    <button id="navAbout">About</button>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="eyebrow">21 tools · runs entirely in your browser</div>
+    <h1>A workbench for the files that <em>almost</em> did what you needed.</h1>
+    <p>Convert, compress, merge, format and generate — PDFs, images, captions and data files. Nothing is uploaded to a server: every tool runs locally, in this tab, using your device.</p>
+    <div class="stats">
+      <div><b>21</b>tools</div>
+      <div><b>0</b>uploads to a server</div>
+      <div><b>5</b>stations</div>
+    </div>
+  </section>
+
+  <div class="filterbar">
+    <input type="search" id="search" placeholder="Search tools… (e.g. “merge”, “json”, “resize”)" aria-label="Search tools">
+    <button class="chip" data-station="all" aria-pressed="true">All</button>
+    <button class="chip" data-station="pdf">PDF</button>
+    <button class="chip" data-station="image">Image</button>
+    <button class="chip" data-station="caption">Captions</button>
+    <button class="chip" data-station="data">Data &amp; Text</button>
+    <button class="chip" data-station="qr">QR</button>
+  </div>
+
+  <div class="ad-slot">
+    <div class="frame">Ad slot — top banner (e.g. 728×90 / responsive)</div>
+    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+  </div>
+
+  <div id="stations"></div>
+
+  <div class="ad-slot">
+    <div class="frame">Ad slot — in-feed / bottom banner</div>
+  </div>
+</main>
+
+<div id="toolRoot"></div>
+
+<footer>
+  THE BENCH — every tool runs locally in your browser. No files ever leave your device.
+  <br>Built with pdf-lib, pdf.js, jsPDF, marked, js-yaml, PapaParse &amp; QR libraries.
+</footer>
+
+<!-- ================= CDN libraries ================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>if(window['pdfjsLib']){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}</script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+  // Fallback: if the jsDelivr build above failed to load, retry from unpkg.
+  window.addEventListener('load', function(){
+    if(typeof QRCode === 'undefined'){
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js';
+      document.head.appendChild(s);
+    }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+  window.addEventListener('load', function(){
+    if(typeof jsQR === 'undefined'){
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js';
+      document.head.appendChild(s);
+    }
+  });
+</script>
+
+<script src="js/tools.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
